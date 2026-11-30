@@ -43,6 +43,18 @@ const url = (path: string) => `${base}${path}`;
     <footer>©️2026 KAZUMA TAKATA</footer>
 </html>
 
+<style is:global>
+    a {
+        color: inherit; /* 本文と同じ色（rgb(59, 53, 52)）にする */
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    a:visited {
+        color: inherit; /* 訪問済みリンクが紫になるのも防ぐ */
+    }
+</style>
+
 <style>
     html,
     body {
