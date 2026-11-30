@@ -3,7 +3,6 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // GitHub Pages: https://kazumatakata.github.io/blog/
-  site: 'https://kazumatakata.github.io',
-  base: '/blog',
+  // GitHub Pages (custom domain): https://kazumatakata.com/
+  site: 'https://kazumatakata.com',
 });
