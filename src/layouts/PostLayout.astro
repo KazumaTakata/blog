@@ -1,0 +1,39 @@
+---
+import Layout from "./Layout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<Layout>
+    <article class="post">
+        <h1>{frontmatter.title}</h1>
+        <slot />
+    </article>
+</Layout>
+
+<style>
+    .post {
+    }
+
+    h1 {
+        font-size: 1.4rem;
+        margin-bottom: 32px;
+    }
+
+    /* Markdown 由来の要素は scoped style が届かないので :global() で指定する */
+    .post :global(h2) {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+
+    .post :global(h3) {
+        font-size: 1.05rem;
+        margin-top: 24px;
+        margin-bottom: 12px;
+    }
+
+    .post :global(p) {
+        margin-top: 0px;
+        margin-bottom: 8px;
+    }
+</style>

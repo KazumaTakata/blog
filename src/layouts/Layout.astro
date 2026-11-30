@@ -1,23 +1,83 @@
+---
+// astro.config.mjs の base（/blog）を付けたパスを返す
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const url = (path: string) => `${base}${path}`;
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+    <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+            rel="stylesheet"
+        />
+
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+        <link rel="icon" href={url("/favicon.ico")} />
+        <meta name="generator" content={Astro.generator} />
+        <title>Astro Basics</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <a>KAZUMA TAKATA</a>
+                <div class="nav-right">
+                    <a href={url("/about")}>ABOUT</a>
+                    <a href={url("/")}>BLOG</a>
+                </div>
+            </nav>
+        </header>
+        <slot />
+    </body>
+
+    <footer>©️2026 KAZUMA TAKATA</footer>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+    html,
+    body {
+        margin: 0;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-style: normal;
+        color: rgb(59, 53, 52);
+        letter-spacing: 0.2cap;
+        width: calc(100% - 32px);
+        margin: 0px auto;
+        margin-top: 16px;
+    }
+
+    @media (min-width: 600px) {
+        body {
+            max-width: 600px;
+            margin: 0px auto;
+        }
+    }
+
+    nav {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+    }
+
+    header {
+        margin-bottom: 32px;
+    }
+
+    footer {
+        margin-top: 32px;
+        margin-bottom: 32px;
+    }
+
+    .nav-right {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .nav-right a {
+        margin-left: 10px;
+    }
 </style>
