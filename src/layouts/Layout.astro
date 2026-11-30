@@ -16,10 +16,16 @@ const url = (path: string) => `${base}${path}`;
 
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
-        <link rel="icon" href={url("/favicon.ico")} />
+        <link rel="icon" href={url("/favicon.ico")} sizes="48x48" />
+        <link
+            rel="icon"
+            type="image/png"
+            href={url("/icon-192.png")}
+            sizes="192x192"
+        />
+        <link rel="apple-touch-icon" href={url("/apple-touch-icon.png")} />
         <meta name="generator" content={Astro.generator} />
-        <title>Astro Basics</title>
+        <title>Kazuma Takata's website</title>
     </head>
     <body>
         <header>
