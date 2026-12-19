@@ -2,7 +2,7 @@
 title: "2026年 AIで攻撃されるんなら、こっちもAIで守るしかない"
 author: "KAZUMA TAKATA"
 date: "2026-11-30"
-layout: ../../layouts/PostLayout.astro
+public: true
 ---
 
 ### AIを使用した攻撃が急増した2026年
