@@ -25,21 +25,27 @@ const { frontmatter } = Astro.props;
         margin-bottom: 32px;
     }
 
+    time {
+        margin-bottom: 32px;
+        display: inline-block;
+    }
+
     /* Markdown 由来の要素は scoped style が届かないので :global() で指定する */
     .post :global(h2) {
         font-size: 1.2rem;
+        margin-top: 24px;
         margin-bottom: 12px;
+    }
+
+    .post :global(h3) {
+        font-size: 1.05rem;
+        margin-top: 20px;
+        margin-bottom: 8px;
     }
 
     /* Markdown 由来の要素は scoped style が届かないので :global() で指定する */
     .post :global(img) {
         width: 100%;
-    }
-
-    .post :global(h3) {
-        font-size: 1.05rem;
-        margin-top: 24px;
-        margin-bottom: 12px;
     }
 
     .post :global(p) {
