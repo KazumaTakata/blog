@@ -100,4 +100,17 @@ const { frontmatter } = Astro.props;
         max-height: 110px;
         object-fit: cover;
     }
+
+    /* 図は本文より広く表示し、狭い画面では横スクロールにする */
+    .post :global(.html-embed) {
+        width: min(780px, 100vw - 32px);
+        margin-left: 50%;
+        transform: translateX(-50%);
+        overflow-x: auto;
+    }
+
+    .post :global(.html-embed svg) {
+        min-width: 640px;
+        letter-spacing: normal;
+    }
 </style>

@@ -1,4 +1,4 @@
-// 「@[card](URL)」だけの段落を、OGP 情報つきのリンクカードに変える
+// 「@[card](URL)」または URL だけの段落を、OGP 情報つきのリンクカードに変える
 const escape = (text) =>
     text.replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
@@ -21,20 +21,22 @@ async function fetchOgp(url) {
     };
 }
 
+function getCardUrl({ children }) {
+    const link = children.at(-1);
+    if (link?.type !== "link") return;
+    const text = link.children[0]?.value;
+    const isUrlOnly = children.length === 1 && text === link.url;
+    const isCard =
+        children.length === 2 && children[0].value === "@" && text === "card";
+    if (isUrlOnly || isCard) return link.url;
+}
+
 export const linkCard = {
     name: "link-card",
     async paragraph(node) {
-        const [at, link] = node.children;
-        if (
-            node.children.length !== 2 ||
-            at.type !== "text" ||
-            at.value !== "@" ||
-            link.type !== "link" ||
-            link.children[0]?.value !== "card"
-        )
-            return;
+        const url = getCardUrl(node);
+        if (!url) return;
 
-        const url = link.url;
         let ogp = {};
         try {
             ogp = await fetchOgp(url);
