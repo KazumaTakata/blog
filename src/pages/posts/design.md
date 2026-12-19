@@ -1,6 +1,7 @@
 ---
 title: "なぜAIが出してきたデザインを私は好きになれないのだろう"
 author: "KAZUMA TAKATA"
+date: "2026-11-30"
 layout: ../../layouts/PostLayout.astro
 ---
 
