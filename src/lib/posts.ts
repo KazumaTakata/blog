@@ -9,7 +9,7 @@ export async function getVisiblePosts() {
     );
     return posts.sort(
         (a, b) =>
-            (b.data.date ?? "").localeCompare(a.data.date ?? "") ||
+            b.data.date.localeCompare(a.data.date) ||
             a.id.localeCompare(b.id),
     );
 }

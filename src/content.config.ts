@@ -7,11 +7,8 @@ const posts = defineCollection({
     schema: z.object({
         title: z.string(),
         author: z.string(),
-        date: z
-            .string()
-            .regex(/^\d{4}-\d{2}-\d{2}$/)
-            .optional(),
-        // 書き忘れに気づけるように必須にしている（ないとビルドエラー）
+        // date と public は書き忘れに気づけるように必須にしている（ないとビルドエラー）
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
         public: z.boolean(),
     }),
 });
