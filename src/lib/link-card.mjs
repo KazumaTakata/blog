@@ -10,8 +10,12 @@ async function fetchOgp(url) {
     const meta = {};
     for (const [tag] of html.matchAll(/<meta\s[^>]*>/gi)) {
         const key = tag.match(/(?:property|name)\s*=\s*["']?([^"'\s>]+)/i)?.[1];
-        const content = tag.match(/content\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
-        if (key && content) meta[key.toLowerCase()] ??= content[1] ?? content[2];
+        const match = tag.match(/content\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+        const content = match?.[1] ?? match?.[2];
+        // 空の値と、展開されていないテンプレート（{{...}}）は無視する。
+        // 同じタグが複数あるときは、記事ごとの値が後に来ることが多いので最後を使う
+        if (key && content && !content.includes("{{"))
+            meta[key.toLowerCase()] = content;
     }
     const image = meta["og:image"]?.replaceAll("&amp;", "&");
     return {
