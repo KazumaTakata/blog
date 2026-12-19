@@ -31,6 +31,11 @@ const { frontmatter } = Astro.props;
         margin-bottom: 12px;
     }
 
+    /* Markdown 由来の要素は scoped style が届かないので :global() で指定する */
+    .post :global(img) {
+        width: 100%;
+    }
+
     .post :global(h3) {
         font-size: 1.05rem;
         margin-top: 24px;
