@@ -43,6 +43,16 @@ const { frontmatter } = Astro.props;
         margin-bottom: 8px;
     }
 
+    .post :global(blockquote) {
+        text-transform: uppercase;
+        margin-top: 16px;
+        margin-bottom: 16px;
+        margin-left: 0px;
+        padding-left: 16px;
+        border-left: 4px solid rgb(59, 53, 52);
+        display: inline-flex;
+    }
+
     /* Markdown 由来の要素は scoped style が届かないので :global() で指定する */
     .post :global(img) {
         width: 100%;
