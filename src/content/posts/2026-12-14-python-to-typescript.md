@@ -5,6 +5,8 @@ date: "2026-12-14"
 public: true
 ---
 
+この記事は [Zenn](https://zenn.dev/bita/articles/5b4537891fd9cb) にも掲載しています。
+
 ## 概要
 この記事は [bitA Advent Calendar 2026](https://zenn.dev/p/bita/lists/bita-tech-blog-advent-calendar-2026) 14日目の記事です。
 
